@@ -1,0 +1,354 @@
+/* RAYA & Co. — garment spec sheet. Black ink on white paper, one workwear-blue accent, mono labels. */
+:root {
+  --paper: #ffffff;
+  --ink: #0d0f12;
+  --ink-2: #4a5260;
+  --line: #d9dde3;
+  --tint: #f1f3f6;
+  --accent: #1e3f8f;
+  --danger: #b3261e;
+  --sand: #d9bf9c;
+  --mute-dark: #b8bfca;
+  --ok: #127a3a;
+  --font-display: "Jost", "Century Gothic", "Futura", "Segoe UI", sans-serif;
+  --font-body: "IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+  --gutter: max(16px, calc((100% - 1088px) / 2));
+}
+
+
+/* ---------- Base (layout, colours and type are set in Elementor: Site Settings > Global Colors / Global Fonts) ---------- */
+html { scroll-behavior: smooth; scroll-padding-top: 110px; }
+html:has(body.raya-site) { font-size: 100% !important; }
+body.raya-site { background: var(--paper); color: var(--ink); -webkit-font-smoothing: antialiased; }
+body.raya-site.has-tray { padding-bottom: 76px; }
+body.raya-site :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+body.raya-site #content, body.raya-site .site-content { padding: 0; margin: 0; }
+body.raya-site .site-content > .ast-container { max-width: none; width: 100%; padding: 0; margin: 0; display: block; }
+.raya-site .elementor-widget-text-editor p:last-child { margin-bottom: 0; }
+.raya-site .elementor-widget-text-editor a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+.raya-site a.e-con { color: inherit; text-decoration: none; }
+.raya-site .elementor-location-header { position: relative; z-index: 30; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .raya-site * { transition: none !important; } }
+
+/* ---------- Buttons inside the RAYA widgets ---------- */
+.raya-catalogue .btn, .raya-quote .btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  min-height: 52px; padding: 14px 28px; border: 1.5px solid var(--ink); background: var(--ink); color: var(--paper);
+  font: 600 1rem/1 var(--font-body); letter-spacing: 0.02em; text-decoration: none; text-transform: none;
+  border-radius: 2px; cursor: pointer; box-shadow: none;
+  transition: background-color 0.15s, color 0.15s, border-color 0.15s;
+}
+.raya-catalogue .btn:hover, .raya-quote .btn:hover { background: var(--accent); border-color: var(--accent); color: var(--paper); }
+.raya-quote .btn.ghost { background: transparent; color: var(--ink); }
+.raya-quote .btn.ghost:hover { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+.raya-site .raya-catalogue .label, .raya-site .raya-quote .label {
+  font-family: var(--font-mono); font-weight: 400; font-size: 0.75rem; line-height: 1.55;
+  letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-2); margin: 0;
+}
+
+/* ---------- Tiles (cards + garment tile widget) ---------- */
+.raya-site .tile {
+  position: relative; aspect-ratio: 5 / 4; max-width: 100%; background: var(--tint);
+  display: grid; place-items: center; border-bottom: 1px solid var(--line); overflow: hidden;
+}
+.raya-site .tile .raya-glyph { width: 46%; height: auto; max-height: 82%; fill: var(--g-fill, none); stroke: var(--ink); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; transition: fill 0.2s; }
+.raya-site .tile .raya-glyph .ln { fill: none; }
+.raya-site .tile .code { position: absolute; top: 10px; left: 12px; font-family: var(--font-mono); font-size: 0.74rem; letter-spacing: 0.08em; color: var(--ink-2); line-height: 1.55; z-index: 2; }
+.raya-site .tile img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; max-width: none; transition: opacity 0.2s; }
+.raya-site .tile img[hidden] { display: none; }
+.raya-site .tile.photo .raya-glyph { visibility: hidden; }
+.raya-site .tile.photo .code, .raya-site .tile.tinted .code { background: var(--paper); color: var(--ink); padding: 3px 8px; border-radius: 2px; }
+.raya-site .tile.swapping img { opacity: 0.25; }
+
+
+/* ---------- Catalogue widget ---------- */
+.raya-catalogue .filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 8px; }
+.raya-catalogue .chip, .raya-quote .day, .raya-quote .slot {
+  min-height: 40px; padding: 8px 16px; border: 1.5px solid var(--ink); background: transparent; color: var(--ink);
+  font: 500 0.88rem/1 var(--font-display); letter-spacing: 0.1em; text-transform: uppercase; border-radius: 2px; cursor: pointer;
+}
+.raya-catalogue .chip[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
+.raya-catalogue .chip:hover:not([aria-pressed="true"]) { border-color: var(--accent); color: var(--accent); background: transparent; }
+.raya-site .raya-catalogue .count { margin: 14px 0 22px; }
+.raya-catalogue .grid { display: grid; gap: 24px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 290px), 1fr)); }
+.raya-catalogue .card { display: flex; flex-direction: column; min-width: 0; border: 1px solid var(--line); background: var(--paper); border-radius: 2px; }
+.raya-catalogue .card[hidden] { display: none; }
+.raya-catalogue .card.in-quote { border-color: var(--accent); }
+.raya-catalogue .card-body { display: flex; flex-direction: column; gap: 12px; padding: 16px; flex: 1; }
+.raya-catalogue .card h3 { font-family: var(--font-display); font-weight: 600; font-size: 1.3rem; line-height: 1.2; margin: 0; color: var(--ink); text-transform: none; letter-spacing: 0; }
+.raya-catalogue .spec { margin: 0; display: grid; gap: 8px; }
+.raya-catalogue .spec > div { display: grid; grid-template-columns: 4.6rem minmax(0, 1fr); gap: 8px; font-size: 0.88rem; line-height: 1.55; }
+.raya-catalogue .spec dt { font-family: var(--font-mono); font-size: 0.68rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-2); padding-top: 3px; font-weight: 400; margin: 0; }
+.raya-catalogue .spec dd { margin: 0; min-width: 0; overflow-wrap: anywhere; }
+.raya-site .dot { display: inline-block; width: 0.7em; height: 0.7em; border-radius: 50%; border: 1px solid var(--ink-2); margin-right: 5px; vertical-align: baseline; flex: none; }
+.raya-site .dot.none { background: repeating-linear-gradient(45deg, var(--line) 0 2px, transparent 2px 4px) !important; }
+.raya-catalogue .sep { display: none; }
+.raya-catalogue .swatches { display: flex; flex-wrap: wrap; gap: 6px; line-height: 1.2; }
+.raya-site .raya-catalogue .sw {
+  all: unset; box-sizing: border-box; cursor: pointer; display: inline-flex; align-items: center; gap: 6px;
+  min-height: 32px; padding: 4px 10px 4px 7px; border: 1.5px solid var(--line); border-radius: 2px; background: var(--paper);
+  font: 500 0.82rem/1.2 var(--font-body); color: var(--ink); white-space: nowrap; user-select: none;
+  transition: border-color 0.15s, background-color 0.15s, color 0.15s;
+}
+.raya-site .raya-catalogue .sw::before {
+  content: ""; flex: none; width: 14px; height: 14px; box-sizing: border-box; border: 1.5px solid var(--ink-2); border-radius: 2px; background: var(--paper) no-repeat center / 10px 10px;
+}
+.raya-site .raya-catalogue .sw .dot { margin: 0; width: 12px; height: 12px; }
+.raya-site .raya-catalogue .sw:hover { border-color: var(--ink); }
+.raya-site .raya-catalogue .sw:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.raya-site .raya-catalogue .sw[aria-pressed="true"] { border-color: var(--ink); background: var(--tint); font-weight: 600; }
+.raya-site .raya-catalogue .sw[aria-pressed="true"]::before {
+  border-color: var(--ink); background-color: var(--ink);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M1.5 5.2 4 7.5 8.5 2.5' fill='none' stroke='%23fff' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+}
+.raya-site .raya-catalogue .sw.in-cart { border-color: var(--accent); }
+.raya-catalogue .card .btn { margin-top: auto; width: 100%; }
+.raya-catalogue .card .btn.added { background: var(--accent); border-color: var(--accent); }
+.raya-catalogue .tray {
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 25; background: var(--ink); color: var(--paper);
+  padding: 12px max(16px, env(safe-area-inset-right, 0px)) calc(12px + env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px));
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+}
+.raya-catalogue .tray[hidden] { display: none; }
+.raya-catalogue .tray .btn { background: var(--paper); color: var(--ink); border-color: var(--paper); width: auto; }
+.raya-catalogue .tray .btn:hover { background: var(--accent); color: var(--paper); border-color: var(--accent); }
+.raya-catalogue .tray p { font-weight: 500; margin: 0; }
+
+/* ---------- Quote + meeting widget ---------- */
+.raya-quote { --rq-gap: 32px; }
+.raya-quote [hidden] { display: none !important; }
+.raya-quote .hp { position: absolute !important; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+.raya-quote .label { font-family: var(--font-mono); font-size: 0.75rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-2); }
+.raya-quote .req { color: var(--accent); }
+.raya-quote .opt-t, .raya-quote .hint { font-weight: 400; color: var(--ink-2); font-size: 0.875rem; margin: 0; }
+.raya-quote .err { color: var(--danger); font-size: 0.875rem; margin: 0; font-weight: 500; }
+.raya-quote .err:empty, .raya-quote .form-msg:empty { display: none; }
+
+/* Tabs: two choice cards */
+.raya-quote .rq-tabs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-bottom: var(--rq-gap); }
+.raya-site .raya-quote .tab { all: unset; box-sizing: border-box; cursor: pointer; display: flex; gap: 18px; align-items: center; padding: 22px 26px; background: var(--paper); border: 2px solid var(--line); border-radius: 4px; color: var(--ink); transition: border-color .15s, background-color .15s; }
+.raya-site .raya-quote .tab:hover { border-color: var(--ink); }
+.raya-site .raya-quote .tab:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.raya-site .raya-quote .tab[aria-selected="true"] { background: var(--ink); border-color: var(--ink); color: var(--paper); }
+.raya-quote .tab .ic { flex: none; width: 52px; height: 52px; border-radius: 50%; display: grid; place-items: center; background: var(--tint); }
+.raya-quote .tab[aria-selected="true"] .ic { background: rgba(255,255,255,.12); }
+.raya-quote .tab svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.raya-quote .tab b { display: block; font: 500 20px/1.2 var(--font-display); letter-spacing: .08em; text-transform: uppercase; }
+.raya-quote .tab small { display: block; margin-top: 4px; font: 400 15px/1.4 var(--font-body); color: var(--ink-2); }
+.raya-quote .tab[aria-selected="true"] small { color: var(--mute-dark); }
+
+/* Layout */
+.raya-quote .rq-wrap { display: grid; grid-template-columns: minmax(0, 1fr) 400px; gap: var(--rq-gap); align-items: start; }
+.raya-quote.no-side .rq-wrap { grid-template-columns: minmax(0, 1fr); }
+@media (max-width: 1180px) { .raya-quote .rq-wrap { grid-template-columns: minmax(0, 1fr) 340px; } }
+@media (max-width: 1024px) { .raya-quote .rq-wrap { grid-template-columns: minmax(0, 1fr); } }
+.raya-quote .rq-card { background: var(--paper); border: 1px solid var(--line); border-radius: 4px; }
+.raya-quote .rq-step { padding: 36px 40px; border-top: 1px solid var(--line); }
+.raya-quote .rq-step:first-of-type { border-top: 0; }
+.raya-quote .rq-step-h { display: flex; align-items: baseline; gap: 14px; margin-bottom: 22px; }
+.raya-quote .rq-step-h .n { font: 500 14px var(--font-mono); color: var(--accent); letter-spacing: .06em; }
+.raya-site .raya-quote .rq-step-h h3 { margin: 0; font: 600 22px/1.25 var(--font-display); letter-spacing: .06em; text-transform: uppercase; color: var(--ink); }
+.raya-quote .rq-step-h p { margin: 0 0 0 auto; font-size: 14px; color: var(--ink-2); text-align: right; }
+.raya-quote .rq-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px 24px; }
+.raya-quote .rq-grid:empty { display: none; }
+.raya-quote .rq-block + .rq-block { margin-top: 28px; }
+.raya-quote .rq-block + .rq-grid, .raya-quote .items-wrap + .rq-grid { margin-top: 28px; }
+
+/* Fields */
+.raya-quote .f { display: grid; gap: 8px; min-width: 0; align-content: start; }
+.raya-quote .f.full { grid-column: 1 / -1; }
+.raya-site .raya-quote .f > label, .raya-site .raya-quote .lab { font: 600 15px/1.3 var(--font-body); color: var(--ink); margin: 0; }
+.raya-quote .rq-block > .lab { margin-bottom: 12px; }
+.raya-site .raya-quote .f input:not([type="checkbox"]):not([type="radio"]):not([type="file"]), .raya-site .raya-quote .f textarea, .raya-site .raya-quote .f select, .raya-site .raya-quote .it select, .raya-site .raya-quote .it input {
+  width: 100%; height: 56px; padding: 14px 16px; margin: 0; max-width: none; border: 1.5px solid var(--line); border-radius: 4px; background: #fbfcfd; box-shadow: none;
+  font: 400 17px/1.4 var(--font-body); color: var(--ink); transition: border-color .15s, box-shadow .15s, background-color .15s;
+}
+.raya-site .raya-quote .f textarea { height: auto; min-height: 140px; resize: vertical; }
+.raya-site .raya-quote .f input:hover, .raya-site .raya-quote .f textarea:hover, .raya-site .raya-quote .f select:hover { border-color: #b9c0ca; }
+.raya-site .raya-quote .f input:focus, .raya-site .raya-quote .f textarea:focus, .raya-site .raya-quote .f select:focus, .raya-site .raya-quote .it select:focus, .raya-site .raya-quote .it input:focus { outline: 0; border-color: var(--ink); background: #fff; box-shadow: 0 0 0 4px rgba(30, 63, 143, .12); }
+.raya-site .raya-quote [aria-invalid="true"] { border-color: var(--danger) !important; background: #fff8f7 !important; }
+.raya-quote .f input::placeholder, .raya-quote .f textarea::placeholder { color: #8a9099; }
+
+/* Choice chips (checkbox and radio) */
+.raya-quote .chips { display: flex; flex-wrap: wrap; gap: 10px; }
+.raya-quote .chip { position: relative; margin: 0; }
+.raya-quote .chip input, .raya-quote .opt input, .raya-quote .fmt input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.raya-quote .chip span { display: inline-flex; align-items: center; gap: 10px; min-height: 50px; padding: 10px 18px; border: 1.5px solid var(--line); border-radius: 4px; background: #fff; font: 500 16px/1.2 var(--font-body); color: var(--ink); cursor: pointer; transition: border-color .15s, background-color .15s; }
+.raya-quote .chip span::before { content: ""; flex: none; width: 18px; height: 18px; border: 1.5px solid var(--ink-2); border-radius: 3px; background: #fff center / 12px no-repeat; }
+.raya-quote .chip.is-radio span::before { border-radius: 50%; }
+.raya-quote .chip span:hover { border-color: var(--ink); }
+.raya-quote .chip input:focus-visible + span, .raya-quote .opt input:focus-visible + span, .raya-quote .fmt input:focus-visible + span { outline: 2px solid var(--accent); outline-offset: 2px; }
+.raya-quote .chip input:checked + span { border-color: var(--ink); background: var(--tint); }
+.raya-quote .chip input:checked + span::before { background-color: var(--ink); border-color: var(--ink); background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2 6.3 4.8 9 10 3' fill='none' stroke='%23fff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); }
+.raya-quote .chip.is-radio input:checked + span::before { background-image: none; box-shadow: inset 0 0 0 3px #fff; }
+
+/* Delivery option cards */
+.raya-quote .opts { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; }
+.raya-quote .opt { position: relative; margin: 0; }
+.raya-quote .opt span { display: block; height: 100%; padding: 16px 18px; border: 1.5px solid var(--line); border-radius: 4px; background: #fff; cursor: pointer; transition: border-color .15s, background-color .15s; }
+.raya-quote .opt span b { display: flex; align-items: center; gap: 8px; font: 600 16px/1.3 var(--font-body); color: var(--ink); }
+.raya-quote .opt span b::after { content: ""; flex: none; margin-left: auto; width: 18px; height: 18px; border-radius: 50%; border: 1.5px solid var(--ink-2); box-sizing: border-box; }
+.raya-quote .opt span small { display: block; margin-top: 6px; font-size: 14px; line-height: 1.45; color: var(--ink-2); }
+.raya-quote .opt span:hover { border-color: var(--ink); }
+.raya-quote .opt input:checked + span { border-color: var(--ink); background: var(--tint); box-shadow: inset 0 0 0 1px var(--ink); }
+.raya-quote .opt input:checked + span b::after { border: 5px solid var(--ink); }
+.raya-quote .tag { display: inline-block; padding: 1px 8px; border-radius: 20px; background: var(--accent); color: #fff; font: 500 11px/1.6 var(--font-mono); font-style: normal; letter-spacing: .06em; text-transform: uppercase; }
+
+/* Styles list */
+.raya-quote .items-wrap { border: 1px solid var(--line); border-radius: 4px; overflow: hidden; }
+.raya-quote .it { display: grid; grid-template-columns: 64px minmax(0, 1fr) 190px 110px 40px; gap: 16px; align-items: center; padding: 12px 16px; border-bottom: 1px solid var(--line); }
+.raya-quote .it .th { width: 64px; height: 52px; border-radius: 3px; overflow: hidden; background: var(--tint); display: grid; place-items: center; font: 500 10px var(--font-mono); color: var(--ink-2); }
+.raya-quote .it .th img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.raya-quote .it .nm { min-width: 0; }
+.raya-quote .it .nm b { display: block; font: 500 13px/1.3 var(--font-mono); letter-spacing: .06em; color: var(--ink-2); }
+.raya-quote .it .nm span { font-weight: 600; color: var(--ink); }
+.raya-site .raya-quote .it select, .raya-site .raya-quote .it input { height: 46px; padding: 8px 12px; font-size: 16px; background: #fff; }
+.raya-site .raya-quote .it input.low { border-color: #c98a00; }
+.raya-site .raya-quote .it .rm, .raya-site .raya-quote .thumbs .rm { all: unset; box-sizing: border-box; cursor: pointer; width: 40px; height: 40px; display: grid; place-items: center; border-radius: 50%; color: var(--ink-2); font-size: 15px; }
+.raya-site .raya-quote .it .rm:hover { background: var(--tint); color: var(--danger); }
+.raya-quote .add-more { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px 16px; padding: 16px; background: var(--tint); font-size: 15px; color: var(--ink-2); }
+.raya-site .raya-quote .add-more a { color: var(--ink); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; white-space: nowrap; }
+
+/* Upload */
+.raya-quote .upload input[type="file"] { position: absolute; width: 1px; height: 1px; opacity: 0; overflow: hidden; }
+.raya-site .raya-quote .drop { display: flex; gap: 18px; align-items: center; min-height: 140px; padding: 24px; border: 1.5px dashed #b9c0ca; border-radius: 4px; background: #fbfcfd; cursor: pointer; transition: border-color .15s, background-color .15s; font-weight: 400; margin: 0; }
+.raya-quote .drop:hover, .raya-quote .upload input[type="file"]:focus-visible + .drop { border-color: var(--ink); background: #fff; }
+.raya-quote .drop .ic { flex: none; width: 52px; height: 52px; border-radius: 50%; background: var(--tint); display: grid; place-items: center; }
+.raya-quote .drop svg { width: 24px; height: 24px; fill: none; stroke: var(--ink); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.raya-quote .drop b { display: block; font-weight: 600; color: var(--ink); }
+.raya-quote .drop small { color: var(--ink-2); font-size: 14px; line-height: 1.45; }
+.raya-quote .thumbs { display: grid; gap: 10px; grid-template-columns: repeat(3, minmax(0, 1fr)); margin: 0; padding: 0; list-style: none; }
+.raya-quote .thumbs:empty { display: none; }
+.raya-quote .thumbs li { position: relative; border: 1px solid var(--line); border-radius: 4px; overflow: hidden; background: var(--tint); margin: 0; }
+.raya-quote .thumbs img { width: 100%; aspect-ratio: 1; object-fit: cover; display: block; }
+.raya-quote .thumbs .fn { display: block; padding: 6px 8px; font: 400 12px/1.3 var(--font-mono); overflow-wrap: anywhere; }
+.raya-site .raya-quote .thumbs .rm { position: absolute; top: 6px; right: 6px; width: 30px; height: 30px; background: #fff; color: var(--ink); }
+
+/* Submit bar */
+.raya-quote .rq-submit { display: flex; flex-wrap: wrap; gap: 16px 24px; align-items: center; justify-content: space-between; padding: 28px 40px; background: var(--tint); border-top: 1px solid var(--line); border-radius: 0 0 4px 4px; }
+.raya-quote .rq-submit > p:first-child { margin: 0; font-size: 14px; color: var(--ink-2); max-width: 480px; }
+.raya-site .raya-quote .rq-submit a { color: var(--ink); text-decoration: underline; }
+.raya-quote .rq-submit .form-msg { flex-basis: 100%; margin: 0; color: var(--danger); font-weight: 500; font-size: 15px; }
+.raya-quote .rq-submit.ready { background: #f6efe4; }
+.raya-site .raya-quote .rq-submit .btn { min-height: 58px; padding: 16px 34px; font-size: 17px; gap: 12px; }
+.raya-quote .btn svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.raya-quote .btn.loading { pointer-events: none; opacity: .85; }
+.raya-quote .btn.loading svg { display: none; }
+.raya-quote .btn.loading .t::after { content: ""; display: inline-block; width: 14px; height: 14px; margin-left: 10px; border: 2px solid currentColor; border-right-color: transparent; border-radius: 50%; vertical-align: -2px; animation: raya-spin .7s linear infinite; }
+@keyframes raya-spin { to { transform: rotate(360deg); } }
+.raya-quote .bk-sum { display: grid; gap: 2px; }
+.raya-quote .bk-sum strong { font: 600 18px/1.3 var(--font-display); letter-spacing: .04em; color: var(--ink); }
+
+/* Side panel */
+.raya-quote .rq-side { position: sticky; top: 120px; }
+.admin-bar .raya-quote .rq-side { top: 152px; }
+.raya-quote .side-pane { display: grid; gap: 16px; }
+.raya-quote .sum { padding: 28px; }
+.raya-quote .sum .big { font: 500 46px/1 var(--font-display); color: var(--ink); margin: 12px 0 4px; }
+.raya-quote .sum .big small { font: 400 16px var(--font-body); color: var(--ink-2); margin-left: 8px; }
+.raya-quote .sum .big-day { font: 600 26px/1.2 var(--font-display); letter-spacing: .04em; text-transform: uppercase; color: var(--ink); margin: 12px 0 4px; }
+.raya-quote .bar { height: 8px; background: var(--tint); border-radius: 8px; overflow: hidden; margin: 16px 0 10px; }
+.raya-quote .bar i { display: block; height: 100%; width: 0; background: var(--accent); border-radius: 8px; transition: width .3s; }
+.raya-quote .bar i.done { background: var(--ok); }
+.raya-quote .sum ul { list-style: none; margin: 18px 0 0; padding: 16px 0 0; border-top: 1px solid var(--line); display: grid; gap: 8px; font-size: 15px; }
+.raya-quote .sum ul:empty { display: none; }
+.raya-quote .sum li { display: flex; justify-content: space-between; gap: 12px; color: var(--ink-2); }
+.raya-quote .sum li b { color: var(--ink); text-align: right; }
+.raya-quote .next { padding: 28px; background: var(--ink); border-color: var(--ink); color: #fff; }
+.raya-quote .next .label { color: var(--mute-dark); }
+.raya-quote .next ol { list-style: none; margin: 14px 0 0; padding: 0; display: grid; gap: 14px; }
+.raya-quote .next li { display: grid; grid-template-columns: 32px 1fr; font-size: 15px; line-height: 1.5; color: #d7dce3; margin: 0; }
+.raya-quote .next li b { display: block; color: #fff; }
+.raya-quote .next li::before { content: attr(data-n); font: 500 13px var(--font-mono); color: var(--sand); padding-top: 2px; }
+.raya-quote .help { padding: 22px 28px; display: flex; gap: 14px; align-items: center; font-size: 15px; color: var(--ink-2); }
+.raya-site .raya-quote .help a { color: var(--ink); font-weight: 600; text-decoration: underline; }
+.raya-quote .wa { flex: none; width: 44px; height: 44px; border-radius: 50%; background: #128c4a; display: grid; place-items: center; }
+.raya-quote .wa svg { width: 22px; height: 22px; fill: #fff; }
+
+/* Booking */
+.raya-quote .days-wrap { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 8px; align-items: stretch; }
+.raya-site .raya-quote .days-nav { width: 40px; border: 1.5px solid var(--line); background: var(--paper); color: var(--ink); border-radius: 4px; cursor: pointer; font-size: 1.4rem; line-height: 1; padding: 0; }
+.raya-site .raya-quote .days-nav:hover { border-color: var(--ink); background: var(--paper); color: var(--ink); }
+.raya-quote .days { display: flex; gap: 10px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; padding: 2px; }
+.raya-quote .days::-webkit-scrollbar { display: none; }
+.raya-site .raya-quote .day { flex: 0 0 84px; display: grid; justify-items: center; gap: 2px; padding: 12px 6px; min-height: 0; scroll-snap-align: start; border: 1.5px solid var(--line); border-radius: 4px; background: var(--paper); color: var(--ink); cursor: pointer; font-family: var(--font-body); text-transform: none; letter-spacing: 0; }
+.raya-quote .day .dw { font: 500 11px/1.2 var(--font-mono); letter-spacing: .1em; text-transform: uppercase; color: var(--ink-2); }
+.raya-quote .day .dn { font: 600 28px/1.1 var(--font-display); color: var(--ink); }
+.raya-quote .day .dm { font: 500 12px/1.2 var(--font-display); letter-spacing: .1em; text-transform: uppercase; }
+.raya-quote .day .df { font: 400 11px/1.2 var(--font-mono); color: var(--ok); margin-top: 4px; }
+.raya-site .raya-quote .day:hover:not(:disabled):not([aria-pressed="true"]) { border-color: var(--ink); background: var(--paper); color: var(--ink); }
+.raya-site .raya-quote .day[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: var(--paper); }
+.raya-quote .day[aria-pressed="true"] .dw, .raya-quote .day[aria-pressed="true"] .dn, .raya-quote .day[aria-pressed="true"] .df { color: var(--paper); }
+.raya-quote .day:disabled { opacity: .45; cursor: not-allowed; }
+.raya-quote .day:disabled .df { color: var(--danger); }
+.raya-quote .slots { display: grid; grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: 10px; }
+.raya-site .raya-quote .slot { min-height: 50px; padding: 8px 6px; border: 1.5px solid var(--line); border-radius: 4px; background: var(--paper); color: var(--ink); cursor: pointer; font: 500 16px/1 var(--font-mono); letter-spacing: .04em; }
+.raya-site .raya-quote .slot:hover:not(:disabled):not([aria-pressed="true"]) { border-color: var(--ink); background: var(--paper); color: var(--ink); }
+.raya-site .raya-quote .slot[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--paper); }
+.raya-site .raya-quote .slot.taken { text-decoration: line-through; color: var(--mute-dark); background: var(--tint); cursor: not-allowed; }
+.raya-quote .slots + .err { margin-top: 10px; }
+.raya-quote .formats { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; }
+.raya-quote .fmt { position: relative; cursor: pointer; margin: 0; }
+.raya-quote .fmt span { display: grid; justify-items: center; gap: 10px; padding: 20px 10px; border: 1.5px solid var(--line); border-radius: 4px; text-align: center; font: 600 15px/1.3 var(--font-body); color: var(--ink); background: #fff; transition: border-color .15s, background-color .15s; }
+.raya-quote .fmt svg { width: 28px; height: 28px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linejoin: round; stroke-linecap: round; }
+.raya-quote .fmt:hover span { border-color: var(--ink); }
+.raya-quote .fmt input:checked + span { border-color: var(--ink); background: var(--ink); color: var(--paper); }
+
+/* Result */
+.raya-quote .result { border-color: var(--accent); overflow: hidden; outline: none; animation: raya-in .35s ease-out; }
+@keyframes raya-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+.raya-quote .result-head { display: flex; align-items: center; gap: 14px; padding: 20px 28px; background: var(--accent); color: var(--paper); font: 500 20px/1.2 var(--font-display); letter-spacing: .08em; text-transform: uppercase; }
+.raya-quote .tick { display: inline-grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; background: var(--paper); color: var(--accent); flex: none; }
+.raya-quote .tick svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+.raya-quote .result-body { padding: 28px 28px 8px; display: grid; gap: 10px; }
+.raya-quote .result-body .big { font: 600 26px/1.3 var(--font-display); color: var(--ink); margin: 0; }
+.raya-quote .result-body p { margin: 0; color: var(--ink-2); font-size: 17px; }
+.raya-quote .result-foot { padding: 20px 28px 28px; display: flex; flex-wrap: wrap; gap: 12px; }
+
+/* Tablet and mobile */
+@media (max-width: 1024px) {
+  .raya-quote .rq-side { position: static; order: -1; }
+  .raya-quote .side-pane .next, .raya-quote .side-pane .help { display: none; }
+}
+@media (max-width: 767px) {
+  .raya-quote { --rq-gap: 20px; }
+  .raya-quote .rq-tabs { grid-template-columns: 1fr; gap: 10px; }
+  .raya-site .raya-quote .tab { padding: 16px 18px; gap: 14px; }
+  .raya-quote .tab .ic { width: 42px; height: 42px; }
+  .raya-quote .tab b { font-size: 17px; }
+  .raya-quote .tab small { font-size: 14px; }
+  .raya-quote .rq-step { padding: 26px 20px; }
+  .raya-quote .rq-step-h { flex-wrap: wrap; margin-bottom: 18px; }
+  .raya-quote .rq-step-h p { margin: 0; width: 100%; text-align: left; }
+  .raya-quote .rq-grid { grid-template-columns: 1fr; }
+  .raya-quote .it { grid-template-columns: 56px minmax(0, 1fr) 40px; grid-template-areas: "th nm rm" "col col col" "qty qty qty"; gap: 10px 12px; }
+  .raya-quote .it .th { grid-area: th; width: 56px; }
+  .raya-quote .it .nm { grid-area: nm; }
+  .raya-quote .it .col { grid-area: col; }
+  .raya-quote .it .qty { grid-area: qty; }
+  .raya-quote .it .rm { grid-area: rm; }
+  .raya-quote .opts { grid-template-columns: 1fr; }
+  .raya-quote .formats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .raya-site .raya-quote .day { flex-basis: 68px; padding: 10px 4px; }
+  .raya-quote .day .dn { font-size: 24px; }
+  .raya-site .raya-quote .days-nav { width: 32px; }
+  .raya-quote .rq-submit { padding: 22px 20px; }
+  .raya-site .raya-quote .rq-submit .btn { width: 100%; }
+  .raya-quote .sum { padding: 22px 20px; }
+  .raya-quote .sum .big { font-size: 38px; }
+  .raya-quote .result-foot .btn { width: 100%; }
+}
+
+.raya-site .raya-quote .hint a { text-decoration: underline; color: var(--ink); }
+
+/* WhatsApp button (Elementor button in the footer) moves up when the quotation bar is shown */
+body.has-tray .raya-wa { bottom: 96px !important; }
+.raya-site .elementor-widget-raya-glyph { width: 100%; align-self: stretch; }
+
+/* video play button */
+.raya-video .elementor-custom-embed-image-overlay{cursor:pointer}
+.raya-video .elementor-custom-embed-play{width:96px;height:96px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 10px 40px rgba(13,15,18,.35);transition:transform .25s ease,background .25s ease}
+.raya-video .elementor-custom-embed-play i,.raya-video .elementor-custom-embed-play svg{margin-left:5px;text-shadow:none!important;filter:none!important;fill:#0D0F12;opacity:1}
+.raya-video .elementor-custom-embed-image-overlay:hover .elementor-custom-embed-play{transform:translate(-50%,-50%) scale(1.08);background:#D9BF9C}
+@media (max-width:767px){.raya-video .elementor-custom-embed-play{width:64px;height:64px}}
